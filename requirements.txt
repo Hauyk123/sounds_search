@@ -1,0 +1,8 @@
+pandas
+numpy
+yt-dlp
+librosa
+soundfile
+pydub
+scikit-learn
+flask

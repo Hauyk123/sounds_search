@@ -1,0 +1,73 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 { color: #2c3e50; }
+
+.upload-section {
+    text-align: center;
+    padding: 40px;
+    border: 2px dashed #3498db;
+    border-radius: 10px;
+    background-color: #f9fcff;
+    margin-bottom: 30px;
+}
+
+input[type="file"] { display: none; }
+
+.custom-file-upload {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.custom-file-upload:hover { background-color: #2980b9; }
+
+.card {
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+
+.info { display: flex; align-items: center; gap: 15px; }
+
+.rank { font-weight: bold; color: #7f8c8d; }
+.filename { font-weight: 500; font-size: 1.1em; }
+
+.badge { padding: 5px 10px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
+.high { background: #d4edda; color: #155724; }
+.medium { background: #fff3cd; color: #856404; }
+.low { background: #f8d7da; color: #721c24; }
+
+audio { height: 35px; width: 250px; }

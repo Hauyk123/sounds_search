@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engine Sound Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎧 Tìm Kiếm Âm Thanh Động Cơ</h1>
+        <p>Hệ thống truy vấn âm thanh dựa trên nội dung (Content-based Retrieval)</p>
+    </header>
+
+    <div class="upload-section">
+        <form method="POST" enctype="multipart/form-data">
+            <label for="file-upload" class="custom-file-upload">
+                📥 Chọn file .WAV
+            </label>
+            <input id="file-upload" type="file" name="file" accept="audio/*" required onchange="this.form.submit()">
+            <p class="hint">Chọn file để tự động tìm kiếm...</p>
+        </form>
+    </div>
+
+    {% if results %}
+    <div class="results-section">
+        <h2>🏆 Kết quả tìm thấy:</h2>
+
+        <div class="result-list">
+            {% for item in results %}
+            <div class="card">
+                <div class="info">
+                    <span class="rank">#{{ loop.index }}</span>
+                    <span class="filename">{{ item.filename }}</span>
+
+                    {% if item.score > 0.85 %}
+                        <span class="badge high">🔥 {{ "%.2f"|format(item.score * 100) }}%</span>
+                    {% elif item.score > 0.7 %}
+                        <span class="badge medium">✅ {{ "%.2f"|format(item.score * 100) }}%</span>
+                    {% else %}
+                        <span class="badge low">❓ {{ "%.2f"|format(item.score * 100) }}%</span>
+                    {% endif %}
+                </div>
+
+                <audio controls>
+                    <source src="{{ url_for('play_audio', filename=item.filename) }}" type="audio/wav">
+                    Trình duyệt của bạn không hỗ trợ nghe nhạc.
+                </audio>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
